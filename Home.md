@@ -2,4 +2,4 @@ Welcome to the Hugo Swift Theme Wiki!  This is a place for detailed and extended
 
 # TOC
 
-1. [Staticman config](staticman.md)
+1. [Staticman config](staticman-config)
