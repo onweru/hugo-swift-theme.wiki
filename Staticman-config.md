@@ -69,14 +69,30 @@ the name and path of this file *can't* be changed.
     - protected branch (e.g. `master`): Go to **Settings → Repository →
       Protected Branches** and permit the GitLab bot to push against that
       branch.
-    - unprotected branch (GitHub's default): *no* measures needed
+    - unprotected branch (GitHub's default): *no* measures needed.
 
 4. (Optional, GitHub only) To prevent old inactive branches (representing
-approved comments) from piling up, you may set up a webhook according to
-[Staticman's documenation](https://staticman.net/docs/webhooks).  Make sure to
-input the **Payload URL** according to your chosen `endpoint`.  For example, the
-default `endpoint` is `https://staticman3.herokuapp.com`, so the corresponding
-**Payload URL** should be `https://staticman3.herokuapp.com/v1/webhook`.
+approved comments) from piling up, you may go to your repository's **Settings →
+Webhooks**.
+
+    - Make sure to input the **Payload URL** according to your chosen
+      `endpoint`.  For example, the default `endpoint` is
+      `https://staticman3.herokuapp.com`, so the corresponding
+      **Payload URL** should be `https://staticman3.herokuapp.com/v1/webhook`.
+    - Set **Content type** to be **application/json**.
+    - Leave **Secret** empty.
+    - :ballot_box_with_check: **Enable :lock: SSL verification**.
+    - :radio_button: **Let me select individual events** and
+      :ballot_box_with_check: check **Pull Requests**.
+    - :ballot_box_with_check: Check **Active**.
+
+    Reference:
+    [Staticman's documenation for webhooks](https://staticman.net/docs/webhooks)
+
+    :information_source: For each GitLab Merge Request, there's a
+    :ballot_box_with_check: checkbox for deleting the source branch next to the
+    "Merge" button, so there's _no_ need to set up Webhooks for working with
+    GitLab online.
 
 5. (Optional, but recommended) To stop spam bots, it's suggested to enable
 [reCAPTCHA](https://developers.google.com/recaptcha/docs/display).  You may
