@@ -1,4 +1,4 @@
-:email: Please don't hesitate to ping me on GitHub/GitLab/leave a comment on my blog/send me an email to ask for help.
+:email: Please don't hesitate to ping @VincentTam on GitHub/GitLab/leave a comment on [his blog](https://vincenttam.gitlab.io/)/send him an email to ask for help.
 
 Procedures to start using [Staticman](https://staticman.net):
 
