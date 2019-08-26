@@ -132,3 +132,10 @@ refer to the site config file for details.
        https://staticman3.herokuapp.com/v3/encrypt/<your-secret>
 
 :warning: Since Staticman is an evolving project, things might work differently than they do at the moment of this writing.
+
+:information_source: The default instance associated with @staticmanlab _doesn't_
+support comment subscriptions for reasons listed in
+[eduardoboucas/staticman#296 (comment)](https://github.com/eduardoboucas/staticman/issues/296#issuecomment-517934771).  To enable this feature, you may consult
+
+1. this [Binary Mist article](https://binarymist.io/blog/2018/02/24/hugo-with-staticman-commenting-and-subscriptions/); and
+2. this [Network Hobo article](https://networkhobo.com/2017/12/30/hugo-staticman-nested-replies-and-e-mail-notifications/).
