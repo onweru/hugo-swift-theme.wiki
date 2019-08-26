@@ -124,3 +124,5 @@ refer to the site config file for details.
     secret.  For example, if you're using the default `endpoint`, you should hit
 
        https://staticman3.herokuapp.com/v3/encrypt/<your-secret>
+
+:warning: Since Staticman is an evolving project, things might work differently than they do at the moment of this writing.
