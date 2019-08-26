@@ -3,11 +3,17 @@
 Procedures to start using [Staticman](https://staticman.net):
 
 1. Add Staticman bot<del>/app</del>, depending on your Git service provider.
+
+    :warning: Due to issue
+    [eduardoboucas/staticman#307](https://github.com/eduardoboucas/staticman/issues/307),
+    the official production instance **"api.staticman.net" is inaccessible** for
+    the moment.
+
     - GitHub: choose <del>either one of</del> the following method
         + <del>GitHub App: refer to issue
         [eduardoboucas/staticman#243](https://github.com/eduardoboucas/staticman/issues/243)
         for detailed procedures.</del>
-        :warning: Due to issue [eduardoboucas/staticman#307](https://github.com/eduardoboucas/staticman/issues/307), the official production instance "api.staticman.net" is inaccessible for the moment.
+
         + GitHub bot: invite
         **[@staticmanlab](https://github.com/staticmanlab)** as a collaborator
         to your repository (by going to your repository's **Settings** page,
