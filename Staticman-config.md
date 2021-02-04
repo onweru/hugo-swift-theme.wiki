@@ -53,6 +53,14 @@ Procedures to start using [Staticman](https://staticman.net):
         | `GITLAB_TOKEN` | token of your GitLab bot (omit this if you're using GitHub) |
         | `GITLAB_BASE_URL` | URL of your custom GitLab instance (omit this if you're using GitHub/GitLab.com) |
 
+        ![Heroku online dashboard](https://user-images.githubusercontent.com/5748535/106462435-5e021980-6496-11eb-9c60-05471c067bff.png)
+
+        To store a multi-line RSA private key, you may first input the environment variable name.  Then click the pen icon :pen: on the right in order to show a text area for editing.  A simple copy and paste would do, as shown in the screenshot below.
+
+        ![RSA private key setup](https://user-images.githubusercontent.com/5748535/106446480-98f95280-6480-11eb-979d-f700072c6977.png)
+
+        To know more about the API variables, the best way is to read https://github.com/eduardoboucas/staticman/blob/master/config.js.
+
 2. Fill in the site config file `config.toml` with reference to the instructions
 in the comments.
 
