@@ -2,71 +2,68 @@
 
 Procedures to start using [Staticman](https://staticman.net):
 
-1. Add Staticman bot<del>/app</del>, depending on your Git service provider.
+1. Set up your own Staticman API instance.
 
-    :warning: Due to issue
-    [eduardoboucas/staticman#307](https://github.com/eduardoboucas/staticman/issues/307),
-    the official production instance **"api.staticman.net" is inaccessible** for
-    the moment.
+    Due to Staticman's maintainer's recommendations in
+    [eduardoboucas/staticman#317 (comment)](https://github.com/eduardoboucas/staticman/issues/317#issuecomment-565250060),
+    users are advised to
+    - use his/her own personal API instance, and
+    - move away from any public API instance.
 
-    - GitHub: choose <del>either one of</del> the following method
-        + <del>GitHub App: refer to issue
-        [eduardoboucas/staticman#243](https://github.com/eduardoboucas/staticman/issues/243)
-        for detailed procedures.</del>
+    1. Create a [Heroku](https://www.heroku.com) account.  The free tier should be enough.
+    2. Git provider setup:
 
-        + GitHub bot: invite
-        **[@staticmanlab](https://github.com/staticmanlab)** as a collaborator
-        to your repository (by going to your repository's **Settings** page,
-        navigating to the **Collaborators** tab.
+        - **GitHub**: use the v3 GitHub App authorization method to avoid API limit.
 
-            ![add staticmanlab on GitHub](https://user-images.githubusercontent.com/5748535/62385579-c5fc3a80-b555-11e9-9a87-a71e00022d13.png)
+            Create a GitHub apps: https://docs.github.com/en/developers/apps/creating-a-github-app. You can leave the default values unchanged, except for the mandatory fields.
 
-            Then help **[@staticmanlab](https://github.com/staticmanlab)**
-            accept the invitation by going to
+            - Homepage URL: for display purpose only for your GitHub App page
+            - Webhook URL: I tried `<your-api>/v1/webhook`.
 
-              https://staticman3.herokuapp.com/v3/connect/github/<username>/<repo-name>
+            Then generate a RSA keypair at the bottom of the page. A RSA private key would be automatically downloaded.
 
-            ![help staticmanlab accept invitation](https://user-images.githubusercontent.com/5748535/62385576-c563a400-b555-11e9-988b-d6c43226ca53.png)
+            I recommend making this app private and personal.
 
-            Now, **[@staticmanlab](https://github.com/staticmanlab)** has been
-            invited to your repository.
+            Don't forget to
 
-            ![staticmanlab invited to GitHub repo](https://user-images.githubusercontent.com/5748535/62385578-c5fc3a80-b555-11e9-80ca-f687930a0917.png)
+            1. note the GitHub App ID
+            2. install this app to the GitHub repo for your static website after having finished the setup in the next section.
 
-    - [GitLab](https://gitlab.com): Add the GitLab user associated with your
-      Staticman API endpoint (e.g.
-      **[@staticmanlab](https://github.com/staticmanlab)** as a "**developer**"
-      for your project by going to **Settings → Members → Invite member**.
+            To know more, you may see [Jan Hajek's article about Staticman v3](https://hajekj.net/2020/04/15/staticman-setup-in-app-service/).
 
-      There's *no* invitation acceptance mechanism on GitLab.  The invited
-      member enjoys the privileges once the invitation is sent.  Therefore,
-      there's *no* need to hit `/connect`.
+            :information_source: There is no need to hit the /connect route in Staticman v3 because we're using a GitHub App instead of a GitHub bot account here.
 
-    - [Framagit](https://framagit.org): Since Framagit is a fork of GitLab, the
-      overall setup is similar to that on GitLab.  (Note that the Framagit bot
-      is named as **[@statimcanlab1](https://framagit.org/staticmanlab1)**.)
+        - **[GitLab](https://gitlab.com)**:
 
-        ![@staticmanlab1 invited to Framagit repo](https://user-images.githubusercontent.com/5748535/62385580-c5fc3a80-b555-11e9-94b4-277cfccc32d7.png)
+            1. Create a new GitLab account ("bot") associated with your Staticman API endpoint
+            2. Add your GitLab bot as a "**developer**" for your project by going to **Settings → Members → Invite member**.
+
+            :information_source: There's *no* invitation acceptance mechanism on GitLab.  The invited member enjoys the privileges once the invitation is sent.  Therefore, there's *no* need to hit `/connect`.
+
+        - **[Framagit](https://framagit.org)**: Since Framagit is a fork of GitLab, the overall setup is similar to that on GitLab.  (Note that you need to add an extra environment variable `GITLAB_BASE_URL` with value `https://framagit.org`.)
+
+    3. Configure API variables through Heroku's online dashboard.
+
+        | variable | explication |
+        | :--- | :--- |
+        | `NODE_ENV` | `production` |
+        | `RSA_PRIVATE_KEY` | RSA private key generated by `openssl genrsa -out key.pem` |
+        | `GITHUB_APP_ID` | GitHub App ID (omit this if you're using GitLab) |
+        | `GITHUB_PRIVATE_KEY` | RSA private key downloaded from GitHub (omit this if you're using GitLab) |
+        | `GITLAB_TOKEN` | token of your GitLab bot (omit this if you're using GitHub) |
+        | `GITLAB_BASE_URL` | URL of your custom GitLab instance (omit this if you're using GitHub/GitLab.com) |
 
 2. Fill in the site config file `config.toml` with reference to the instructions
 in the comments.
 
     ```toml
     [Params.staticman]
-      endpoint = "https://staticman3.herokuapp.com"
+      endpoint = "https://<your-API-instance-URL>"
       gitProvider = "github"
       username = "your-username"
       repository = "hugo-swift-theme"
       branch = "master"
     ```
-
-    In case of empty `endpoint`, the public GitLab instance will be used.
-
-    | instance | `endpoint` |
-    | --- | --- |
-    | <del>official production</del> | <del>`https://api.staticman.net`</del> |
-    | GitLab | `https://staticman3.herokuapp.com` |
-    | Framagit | `https://staticman-frama.herokuapp.com` |
 
     Framagit users may choose `gitlab` for `gitProvider` in `config.toml`.
 
@@ -100,12 +97,11 @@ Webhooks**.
     - Make sure to input the **Payload URL** according to your chosen
       `endpoint`.  For example, the default `endpoint` is
 
-          https://staticman3.herokuapp.com
+          https://<your-app-name>.herokuapp.com
 
-      so the corresponding
-      **Payload URL** should be
+      if you're hosting your API instance on Heroku, so the corresponding **Payload URL** should be
 
-          https://staticman3.herokuapp.com/v1/webhook
+          https://<your-app-name>.herokuapp.com/v1/webhook
 
     - Set **Content type** to be **application/json**.
     - Leave **Secret** empty.
@@ -129,13 +125,11 @@ refer to the site config file for details.
     :eight_pointed_black_star: Use your OWN site key, and ENCRYPT your site
     secret.  For example, if you're using the default `endpoint`, you should hit
 
-       https://staticman3.herokuapp.com/v3/encrypt/<your-secret>
+       https://<your-api>/v3/encrypt/<your-secret>
 
 :warning: Since Staticman is an evolving project, things might work differently than they do at the moment of this writing.
 
-:information_source: The default instance associated with @staticmanlab _doesn't_
-support comment subscriptions for reasons listed in
-[eduardoboucas/staticman#296 (comment)](https://github.com/eduardoboucas/staticman/issues/296#issuecomment-517934771).  To enable this feature, you may consult
+:information_source: To enable the comment subscriptions feature, you may consult
 
 1. this [Binary Mist article](https://binarymist.io/blog/2018/02/24/hugo-with-staticman-commenting-and-subscriptions/); and
 2. this [Network Hobo article](https://networkhobo.com/2017/12/30/hugo-staticman-nested-replies-and-e-mail-notifications/).
