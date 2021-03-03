@@ -35,8 +35,12 @@ Procedures to start using [Staticman](https://staticman.net):
 
         - **[GitLab](https://gitlab.com)**:
 
-            1. Create a new GitLab account ("bot") associated with your Staticman API endpoint
-            2. Add your GitLab bot as a "**developer**" for your project by going to **Settings → Members → Invite member**.
+            1. Create a new GitLab account ("bot") associated with your Staticman API endpoint.
+            2. Create a Personal Access Token for your GitLab bot with scopes `api` and `read_repository`.
+
+                ![required scopes for GitLab bot](https://user-images.githubusercontent.com/5748535/108066590-d274b500-705f-11eb-823e-b8ba84df7c08.png)
+
+            3. Add your GitLab bot as a "**developer**" for your project by going to **Settings → Members → Invite member**.
 
             :information_source: There's *no* invitation acceptance mechanism on GitLab.  The invited member enjoys the privileges once the invitation is sent.  Therefore, there's *no* need to hit `/connect`.
 
